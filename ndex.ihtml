@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Employee Data Entry</h2>
+
+<form id="myForm">
+
+Name:<br>
+<input type="text" id="name"><br><br>
+
+Department:<br>
+<input type="text" id="department"><br><br>
+
+Designation:<br>
+<input type="text" id="designation"><br><br>
+
+Mobile:<br>
+<input type="text" id="mobile"><br><br>
+
+Remarks:<br>
+<input type="text" id="remarks"><br><br>
+
+<button type="button" onclick="submitData()">Submit</button>
+
+</form>
+
+<script>
+
+function submitData(){
+
+fetch("https://script.google.com/macros/s/AKfycbySQwJdshAE2P2u2ckAkJ8czBwYfb3vd909An_desbmQ4Av8Zc9SMZNwVbidJrSTRNboQ/exec", {
+
+method: "POST",
+
+body: new URLSearchParams({
+
+name: document.getElementById("name").value,
+department: document.getElementById("department").value,
+designation: document.getElementById("designation").value,
+mobile: document.getElementById("mobile").value,
+remarks: document.getElementById("remarks").value
+
+})
+
+})
+.then(response => alert("Data Saved"))
+.catch(error => alert("Error"));
+
+}
+
+</script>
+
+</body>
+</html>
